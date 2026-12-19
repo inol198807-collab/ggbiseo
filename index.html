@@ -1206,6 +1206,7 @@ body{background:var(--paper)}
         <input type="file" id="fFile" name="files" multiple accept="image/*,.pdf,.hwp,.hwpx,.doc,.docx,.ppt,.pptx">
         <ul class="flist" id="fList"></ul></div>
       <div class="f"><label class="t" for="fMsg">하고 싶은 말 (선택)</label><textarea id="fMsg" name="msg" placeholder="예: 어르신 대상 수업 공고를 주로 찾고 있어요"></textarea></div>
+      <input type="text" id="fHoney" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <label class="agree"><input type="checkbox" id="fAgree"><span>시안 제작을 위해 이름·이메일·첨부 자료 수집에 동의합니다.</span></label>
       <p class="err" id="fErr">* 표시된 칸(이메일 형식, 사용 중인 AI 포함)과 동의를 확인해 주세요.</p>
       <button type="submit" class="btn">무료 시안 신청하기 <span aria-hidden="true">→</span></button>
@@ -1230,10 +1231,10 @@ go();setInterval(function(){s=s%3+1;go();},7000);})();
 (function(){function v(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
 function t(id,x){var e=document.getElementById(id);if(e)e.textContent=x}function up(){var a=v('site'),b=v('biz'),c=v('card');t('cSite',a);t('cBiz',b);t('cCard',c);t('sSite',a);t('sBiz',b);t('sCard',c);t('pSite','선택: '+a);t('pBiz','선택: '+b);t('pCard','선택: '+c)}
 document.querySelectorAll('.opt input').forEach(function(i){i.addEventListener('change',up)});up();
-var f=document.getElementById('applyForm');f.addEventListener('submit',function(e){e.preventDefault();
+var FS='https://formsubmit.co/ajax/inol198807@gmail.com';var f=document.getElementById('applyForm');f.addEventListener('submit',function(e){e.preventDefault();
 var ok=['fName','fMail','fJob','fArea'].every(function(id){return document.getElementById(id).value.trim()})&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('fMail').value.trim())&&document.querySelectorAll('input[name=ai]:checked').length>0&&document.getElementById('fAgree').checked;
-document.getElementById('fErr').style.display=ok?'none':'block';if(!ok)return;
-f.querySelector('.fbody').style.display='none';document.getElementById('fDone').style.display='block';});
+var er=document.getElementById('fErr');er.textContent='* 표시된 칸(이메일 형식, 사용 중인 AI 포함)과 동의를 확인해 주세요.';er.style.display=ok?'none':'block';if(!ok)return;
+var btn=f.querySelector('button[type=submit]'),bt=btn.innerHTML;btn.disabled=true;btn.textContent='보내는 중...';var fd=new FormData();function g(id){return document.getElementById(id).value.trim()}fd.append('_subject','[공고비서] 무료 시안 신청 - '+g('fName'));fd.append('_template','table');fd.append('_captcha','false');fd.append('_honey',g('fHoney'));fd.append('이름',g('fName'));fd.append('email',g('fMail'));fd.append('하는 일',g('fJob'));fd.append('활동 지역',g('fArea'));fd.append('원하는 요금',v('plan'));fd.append('사용 중인 AI',[].map.call(document.querySelectorAll('input[name=ai]:checked'),function(x){return x.value}).join(', '));fd.append('홈페이지 시안',v('site'));fd.append('명함 시안',v('biz'));fd.append('프로필카드 시안',v('card'));fd.append('하고 싶은 말',g('fMsg'));[].forEach.call(document.getElementById('fFile').files,function(x,i){fd.append('attachment'+(i?i+1:''),x)});fetch(FS,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==='false')throw 0})}).then(function(){f.querySelector('.fbody').style.display='none';document.getElementById('fDone').style.display='block';}).catch(function(){btn.disabled=false;btn.innerHTML=bt;var e=document.getElementById('fErr');e.textContent='보내지 못했어요. 잠시 뒤 다시 눌러 주세요.';e.style.display='block';});});
 var fi=document.getElementById('fFile'),fl=document.getElementById('fList');fi.addEventListener('change',function(){fl.innerHTML='';Array.prototype.forEach.call(fi.files,function(x){var li=document.createElement('li');li.textContent=x.name;fl.appendChild(li)})});
 document.querySelectorAll('a[href="#"]').forEach(function(a){a.setAttribute('href','#apply')});})();
 </script>
