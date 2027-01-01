@@ -238,6 +238,10 @@ a.td:hover{background:var(--t2)}
 .faq p{padding:0 20px 20px}
 footer{padding:34px 0 50px;color:var(--sub);font-size:16px}
 
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;background:var(--ink);color:#fff;padding:14px 22px;max-width:calc(100% - 36px);margin:0;visibility:hidden;opacity:0;transition:opacity .2s}
+#toast.show{visibility:visible;opacity:1}
+.btn:disabled{opacity:.6;cursor:default}
+
 /* 초안 확인용: 맨 위 줄, 내용을 가리지 않음 */
 .demo{order:-1;background:var(--ink);color:#fff;font-size:15px}
 .demo .wrap{display:flex;align-items:center}
