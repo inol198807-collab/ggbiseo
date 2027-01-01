@@ -311,3 +311,4 @@ dl:not(.key){grid-template-columns:84px minmax(0,1fr);gap:12px 14px}
 .bar{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.join.pay{grid-template-columns:minmax(0,1fr);max-width:620px}.join.pay h2{font-size:21px}.plain{margin:8px 0 0;padding-left:20px}.plain li{margin:4px 0}
