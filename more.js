@@ -3,7 +3,7 @@ const X=id=>window.EXTRA[id]||{e:10,r:'unk'};
 const RT={keep:['내 것 그대로','y'],use:['내 것, 주최도 홍보에 씀','y'],ex:['내 것, 주최가 독점으로 씀',''],give:['뽑히면 주최 것','n'],unk:['공고에 안 적힘','']};
 const iso=s=>(String(s||'').match(/20\d\d-\d\d-\d\d/)||[''])[0];
 /* 조심할 점 */
-function cautions(c){const x=X(c.id),a=[];if(x.o&&new Date(x.o+'T00:00:00')>TODAY)a.push(`접수는 ${md(x.o)}부터예요.`);if(x.w)a.push(x.w);if(c.fee>0)a.push(`참가비 ${won(c.fee)}이 있어요.`);if(c.sns)a.push('개인 SNS에 공개로 올려야 해요.');if(c.vote)a.push('투표나 조회수가 결과에 들어가요.');if(c.offline)a.push('발표나 시상식에 직접 가야 해요.');if(x.r==='give')a.push('뽑히면 저작권이 주최에 넘어가요.');if(x.r==='ex')a.push('뽑히면 주최가 독점으로 쓰니, 다른 곳에 쓰기 어려워요.');if(c.ai==='금지')a.push('AI로 만든 작품은 낼 수 없어요.');return a}
+function cautions(c){const x=X(c.id),a=[];if(x.w)a.push(x.w);if(c.fee>0)a.push(`참가비 ${won(c.fee)}이 있어요.`);if(c.sns)a.push('개인 SNS에 공개로 올려야 해요.');if(c.vote)a.push('투표나 조회수가 결과에 들어가요.');if(c.offline)a.push('발표나 시상식에 직접 가야 해요.');if(x.r==='give')a.push('뽑히면 저작권이 주최에 넘어가요.');if(x.r==='ex')a.push('뽑히면 주최가 독점으로 쓰니, 다른 곳에 쓰기 어려워요.');if(c.ai==='금지')a.push('AI로 만든 작품은 낼 수 없어요.');return a}
 /* 실제로 받는 돈: 공모전 상금은 80%를 필요경비로 빼고 22% → 4.4%. 25만 원 이하는 떼지 않음 */
 const tax=n=>n<=250000?0:Math.round(n*.044);
 const netRow=c=>{const p=c.firstPrize;if(!p||!cashOk(c))return '';const t=tax(p);return `<dt>받는 돈</dt><dd>${t?`1등이면 세금 떼고 약 ${won(Math.round((p-t)/1e3)*1e3)}`:'25만 원 이하라 보통 세금이 없어요'}</dd>`};
